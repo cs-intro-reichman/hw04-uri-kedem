@@ -18,13 +18,42 @@ public class MyString {
 
     /** Returns the lowercase version of the given string. */
     public static String lowerCase(String str) {
-        // Replace the following statement with your code
-        return null;
+        String lowerCase = "";
+        if (str.length() == 0) {
+            return lowerCase;
+        }
+        for (int i = 0; i < str.length(); i++) {
+            if (str.charAt(i) >= 'A' && str.charAt(i) <= 'Z') {
+                lowerCase += (char) (str.charAt(i) + 32);
+            } else {
+                lowerCase += str.charAt(i);
+            }
+        }
+        return lowerCase;
     }
 
     /** If str1 contains str2, returns true; otherwise returns false. */
     public static boolean contains(String str1, String str2) {
-        // Replace the following statement with your code
-        return false;
+        str1 = lowerCase(str1);
+        str2 = lowerCase(str2);
+        if (str2.length() == 0) {
+            return true;
+        } else if (str1.length() == 0 || str2.length() > str1.length()) {
+            return false;
+        } else {
+            for (int i = 0; i < str1.length() - str2.length(); i++) {
+                int counter = 0;
+                while (str1.charAt(i) == str2.charAt(counter) && counter < str2.length()) {
+                    counter++;
+                    i++;
+                    if (counter == str2.length()) {
+                        return true;
+                    }
+
+                }
+            }
+            return false;
+
+        }
     }
 }
