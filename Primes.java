@@ -1,12 +1,12 @@
 public class Primes {
     public static void main(String[] args) {
-        int n = 30; // You can change this value to test with different n
+        int n = Integer.parseInt(args[0]); // You can change this value to test with different n
         System.out.println("Prime numbers up to " + n + ":");
         boolean[] sieve = isPrime(n);
         int primeCounter = 0;
         for (int i = 2; i <= n; i++) {
             if (sieve[i]) {
-                System.out.print(i + " ");
+                System.out.print(i);
                 System.out.println();
                 primeCounter++;
             }
